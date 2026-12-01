@@ -1,0 +1,14 @@
+"use client";
+import { useState } from "react";
+import { api, fmtDateTime } from "@/lib/client";
+import { PageHeader, useFetch, Field, useToast, statusBadge, Empty, Modal } from "@/components/ui";
+export default function Page() {
+  const toast = useToast(); const list = useFetch<{ items: any[] }>("/api/tickets"); const [f, setF] = useState({ subject: "", message: "" }); const [sel, setSel] = useState<any>(null); const [reply, setReply] = useState("");
+  const detail = useFetch<any>(sel ? `/api/tickets/${sel.id}` : null);
+  return (
+    <div><PageHeader title="Support" desc="Open a ticket and our team will reply here." />
+      <div className="grid gap-5 lg:grid-cols-[380px_1fr]"><form className="card h-fit space-y-3" onSubmit={async (e) => { e.preventDefault(); try { await api("/api/tickets", { body: f }); setF({ subject: "", message: "" }); list.reload(); toast("Ticket created"); } catch (x) { toast((x as Error).message, "err"); } }}><h2 className="font-bold">New ticket</h2><Field label="Subject"><input required minLength={3} className="input" value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })} maxLength={200} /></Field><Field label="How can we help?"><textarea required minLength={3} rows={5} className="input" value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} maxLength={4000} /></Field><button className="btn-primary w-full">Submit</button></form>
+        <div className="card"><h2 className="mb-3 font-bold">Your tickets</h2>{!list.data?.items.length ? <Empty>No tickets.</Empty> : <ul className="divide-y divide-line/60">{list.data.items.map((t) => <li key={t.id}><button className="flex w-full items-center justify-between py-2.5 text-left text-sm hover:text-violet-300" onClick={() => setSel(t)}><span>{t.subject}</span><span className="flex items-center gap-2 text-xs text-mute">{fmtDateTime(t.created_at)} {statusBadge(t.status)}</span></button></li>)}</ul>}</div></div>
+      <Modal open={!!sel} onClose={() => setSel(null)} title={sel?.subject ?? ""} wide>{detail.data && <div className="space-y-3"><div className="max-h-72 space-y-2 overflow-auto">{detail.data.messages.map((m: any) => <div key={m.id} className={`rounded-xl p-3 text-sm ${m.is_staff ? "bg-violet-500/15" : "bg-surface2"}`}><div className="mb-1 text-xs text-mute">{m.is_staff ? "MarketIQ support" : m.name} · {fmtDateTime(m.created_at)}</div>{m.body}</div>)}</div><form className="flex gap-2" onSubmit={async (e) => { e.preventDefault(); await api(`/api/tickets/${sel.id}`, { body: { message: reply } }); setReply(""); detail.reload(); }}><input required className="input" value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Reply…" aria-label="Reply" maxLength={4000} /><button className="btn-primary">Send</button></form></div>}</Modal>
+    </div>);
+}

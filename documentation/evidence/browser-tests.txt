@@ -1,0 +1,17 @@
+Database ready. Applied migrations: 001_init.sql, 002_metrics.sql
+Demo data seeded. All demo accounts share the demo password (see README / DEMO_PASSWORD).
+  admin@demo.marketiq.local (Super Admin) | demo.owner@… | demo.agency@… | demo.employee@… | demo.client@… | demo.creator@…  (@demo.marketiq.local)
+PASS quote form submits and confirms Skip to content MarketIQ AI AGENCY · STUDIO Services Portfolio Case Studies Pric
+PASS registration lands in /studio http://localhost:3200/studio
+PASS AI command centre renders simulated campaign output Skip to content MarketIQ AI STUDIO OVERVIEW ▦ Dashboard ✦ AI
+PASS approvals page: approve a pending request 
+PASS calendar shows draggable post chips 30 chips
+PASS billing page labels simulated mode 
+PASS theme toggle switches theme light -> dark
+PASS theme persists across reload 
+PASS demo login → studio dashboard http://localhost:3200/studio
+PASS /studio without login → login page http://localhost:3200/studio-login
+PASS /admin without login → login page http://localhost:3200/studio-login
+
+flows: 11, failed: 0
+pages: 66, failed: 0, horizontal-overflow: 0

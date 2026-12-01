@@ -1,0 +1,189 @@
+   ▲ Next.js 15.5.9
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · cpus: 2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 5.1s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/97) ...
+   Generating static pages (24/97) 
+   Generating static pages (48/97) 
+   Generating static pages (72/97) 
+ ✓ Generating static pages (97/97)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    2.19 kB         108 kB
+├ ○ /_not-found                            998 B         103 kB
+├ ○ /about                               2.19 kB         108 kB
+├ ƒ /accept-invite                         166 B         109 kB
+├ ƒ /admin                                 951 B         107 kB
+├ ƒ /admin/ai-usage                        696 B         107 kB
+├ ƒ /admin/announcements                 3.35 kB         105 kB
+├ ƒ /admin/coupons                       3.47 kB         106 kB
+├ ƒ /admin/finance                       1.31 kB         107 kB
+├ ƒ /admin/health                          890 B         107 kB
+├ ƒ /admin/logs                          3.27 kB         105 kB
+├ ƒ /admin/mail                          3.03 kB         105 kB
+├ ƒ /admin/settings                       3.9 kB         106 kB
+├ ƒ /admin/subscribers                   3.53 kB         106 kB
+├ ƒ /admin/tickets                        3.4 kB         105 kB
+├ ƒ /admin/users                         3.34 kB         105 kB
+├ ƒ /api/admin/ai-usage                    351 B         102 kB
+├ ƒ /api/admin/announcements               351 B         102 kB
+├ ƒ /api/admin/announcements/[id]          351 B         102 kB
+├ ƒ /api/admin/coupons                     351 B         102 kB
+├ ƒ /api/admin/coupons/[id]                351 B         102 kB
+├ ƒ /api/admin/finance                     351 B         102 kB
+├ ƒ /api/admin/finance/[id]                351 B         102 kB
+├ ƒ /api/admin/health                      351 B         102 kB
+├ ƒ /api/admin/logs                        351 B         102 kB
+├ ƒ /api/admin/mail                        351 B         102 kB
+├ ƒ /api/admin/orgs                        351 B         102 kB
+├ ƒ /api/admin/overview                    351 B         102 kB
+├ ƒ /api/admin/settings                    351 B         102 kB
+├ ƒ /api/admin/subscribers                 351 B         102 kB
+├ ƒ /api/admin/subscribers/[id]            351 B         102 kB
+├ ƒ /api/admin/tickets                     351 B         102 kB
+├ ƒ /api/admin/users                       351 B         102 kB
+├ ƒ /api/admin/users/[id]                  351 B         102 kB
+├ ƒ /api/ai/agents                         351 B         102 kB
+├ ƒ /api/ai/agents/[id]                    351 B         102 kB
+├ ƒ /api/ai/command                        351 B         102 kB
+├ ƒ /api/ai/generate                       351 B         102 kB
+├ ƒ /api/ai/history                        351 B         102 kB
+├ ƒ /api/ai/image                          351 B         102 kB
+├ ƒ /api/analytics                         351 B         102 kB
+├ ƒ /api/analytics/export                  351 B         102 kB
+├ ƒ /api/analytics/import                  351 B         102 kB
+├ ƒ /api/approvals                         351 B         102 kB
+├ ƒ /api/approvals/[id]/decide             351 B         102 kB
+├ ƒ /api/approvals/request-spend           351 B         102 kB
+├ ƒ /api/assets                            351 B         102 kB
+├ ƒ /api/assets/[id]                       351 B         102 kB
+├ ƒ /api/auth/demo                         351 B         102 kB
+├ ƒ /api/auth/forgot                       351 B         102 kB
+├ ƒ /api/auth/google                       351 B         102 kB
+├ ƒ /api/auth/google/callback              351 B         102 kB
+├ ƒ /api/auth/login                        351 B         102 kB
+├ ƒ /api/auth/logout                       351 B         102 kB
+├ ƒ /api/auth/register                     351 B         102 kB
+├ ƒ /api/auth/resend                       351 B         102 kB
+├ ƒ /api/auth/reset                        351 B         102 kB
+├ ƒ /api/auth/verify                       351 B         102 kB
+├ ƒ /api/billing                           351 B         102 kB
+├ ƒ /api/billing/cancel                    351 B         102 kB
+├ ƒ /api/billing/checkout                  351 B         102 kB
+├ ƒ /api/billing/coupon                    351 B         102 kB
+├ ƒ /api/billing/invoices/[id]             351 B         102 kB
+├ ƒ /api/brands                            351 B         102 kB
+├ ƒ /api/brands/[id]                       351 B         102 kB
+├ ƒ /api/brands/[id]/apply-identity        351 B         102 kB
+├ ƒ /api/campaigns                         351 B         102 kB
+├ ƒ /api/campaigns/[id]                    351 B         102 kB
+├ ƒ /api/clients                           351 B         102 kB
+├ ƒ /api/clients/[id]                      351 B         102 kB
+├ ƒ /api/competitors                       351 B         102 kB
+├ ƒ /api/competitors/[id]                  351 B         102 kB
+├ ƒ /api/competitors/[id]/analyze          351 B         102 kB
+├ ƒ /api/docs                              351 B         102 kB
+├ ƒ /api/docs/[id]                         351 B         102 kB
+├ ƒ /api/health                            351 B         102 kB
+├ ƒ /api/influencers                       351 B         102 kB
+├ ƒ /api/influencers/[id]                  351 B         102 kB
+├ ƒ /api/invitations/accept                351 B         102 kB
+├ ƒ /api/leads                             351 B         102 kB
+├ ƒ /api/leads/[id]                        351 B         102 kB
+├ ƒ /api/leads/[id]/convert                351 B         102 kB
+├ ƒ /api/me                                351 B         102 kB
+├ ƒ /api/me/delete                         351 B         102 kB
+├ ƒ /api/me/export                         351 B         102 kB
+├ ƒ /api/me/org                            351 B         102 kB
+├ ƒ /api/me/password                       351 B         102 kB
+├ ƒ /api/notifications                     351 B         102 kB
+├ ƒ /api/portal                            351 B         102 kB
+├ ƒ /api/portal/docs/[id]                  351 B         102 kB
+├ ƒ /api/posts                             351 B         102 kB
+├ ƒ /api/posts/[id]                        351 B         102 kB
+├ ƒ /api/posts/[id]/publish                351 B         102 kB
+├ ƒ /api/posts/[id]/schedule               351 B         102 kB
+├ ƒ /api/posts/[id]/submit                 351 B         102 kB
+├ ƒ /api/posts/export                      351 B         102 kB
+├ ƒ /api/products                          351 B         102 kB
+├ ƒ /api/products/[id]                     351 B         102 kB
+├ ƒ /api/projects                          351 B         102 kB
+├ ƒ /api/projects/[id]                     351 B         102 kB
+├ ƒ /api/public/lead                       351 B         102 kB
+├ ƒ /api/public/slots                      351 B         102 kB
+├ ƒ /api/tasks                             351 B         102 kB
+├ ƒ /api/tasks/[id]                        351 B         102 kB
+├ ƒ /api/team                              351 B         102 kB
+├ ƒ /api/team/[id]                         351 B         102 kB
+├ ƒ /api/tickets                           351 B         102 kB
+├ ƒ /api/tickets/[id]                      351 B         102 kB
+├ ƒ /api/webhooks/stripe                   351 B         102 kB
+├ ○ /book-consultation                     128 B         111 kB
+├ ○ /case-studies                        2.19 kB         108 kB
+├ ○ /client-login                          128 B         109 kB
+├ ○ /contact                               128 B         111 kB
+├ ○ /faq                                 2.19 kB         108 kB
+├ ○ /forgot-password                       166 B         109 kB
+├ ƒ /portal                              3.85 kB         106 kB
+├ ○ /portfolio                           2.19 kB         108 kB
+├ ○ /pricing                               128 B         110 kB
+├ ○ /privacy                             2.19 kB         108 kB
+├ ○ /register                              128 B         109 kB
+├ ƒ /request-quote                         128 B         111 kB
+├ ƒ /reset-password                        166 B         109 kB
+├ ○ /services                            2.19 kB         108 kB
+├ ● /services/[slug]                     2.19 kB         108 kB
+├   ├ /services/business-marketing
+├   ├ /services/brand-marketing
+├   ├ /services/product-marketing
+├   └ [+7 more paths]
+├ ○ /software                              128 B         110 kB
+├ ƒ /studio                              2.63 kB         112 kB
+├ ○ /studio-login                          127 B         109 kB
+├ ƒ /studio/ads                          2.69 kB         109 kB
+├ ƒ /studio/agents                       1.58 kB         108 kB
+├ ƒ /studio/analytics                    2.94 kB         109 kB
+├ ƒ /studio/approvals                    3.89 kB         106 kB
+├ ƒ /studio/assets                       4.06 kB         106 kB
+├ ƒ /studio/billing                      5.06 kB         107 kB
+├ ƒ /studio/brand                        1.93 kB         111 kB
+├ ƒ /studio/business                     2.28 kB         108 kB
+├ ƒ /studio/calendar                      5.9 kB         108 kB
+├ ƒ /studio/clients                      5.63 kB         108 kB
+├ ƒ /studio/command                      1.78 kB         111 kB
+├ ƒ /studio/competitors                  1.85 kB         108 kB
+├ ƒ /studio/director                     1.64 kB         111 kB
+├ ƒ /studio/influencers                   1.7 kB         108 kB
+├ ƒ /studio/leads                        3.94 kB         106 kB
+├ ƒ /studio/notifications                3.56 kB         109 kB
+├ ƒ /studio/photo                        3.18 kB         109 kB
+├ ƒ /studio/products                     2.87 kB         109 kB
+├ ƒ /studio/seo                          2.23 kB         108 kB
+├ ƒ /studio/settings                     4.21 kB         106 kB
+├ ƒ /studio/social                         826 B         113 kB
+├ ƒ /studio/support                      3.64 kB         106 kB
+├ ƒ /studio/tasks                        3.96 kB         106 kB
+├ ƒ /studio/team                         4.49 kB         107 kB
+├ ƒ /studio/video                          531 B         110 kB
+├ ○ /terms                               2.19 kB         108 kB
+└ ƒ /verify-email                          167 B         109 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-9494d7e861e97d68.js      45.9 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          1.93 kB
+
+
+ƒ Middleware                             33.9 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,9 @@
+"use client";
+import { useState } from "react";
+import { api, fmtDate } from "@/lib/client";
+import { PageHeader, useFetch, Field, useToast, statusBadge } from "@/components/ui";
+export default function Page() {
+  const toast = useToast(); const l = useFetch<{ items: any[] }>("/api/admin/announcements"); const [f, setF] = useState({ title: "", body: "" });
+  return (<div><PageHeader title="Announcements" desc="Shown as a banner to every signed-in Studio user." /><div className="grid gap-5 lg:grid-cols-[360px_1fr]"><form className="card h-fit space-y-3" onSubmit={async (e) => { e.preventDefault(); try { await api("/api/admin/announcements", { body: f }); setF({ title: "", body: "" }); l.reload(); } catch (x) { toast((x as Error).message, "err"); } }}><Field label="Title"><input required className="input" maxLength={120} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field><Field label="Message"><textarea required rows={4} className="input" maxLength={1000} value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} /></Field><button className="btn-primary">Publish</button></form>
+    <div className="card"><ul className="divide-y divide-line/60">{l.data?.items.map((a) => <li key={a.id} className="flex items-start justify-between gap-3 py-3 text-sm"><div><b>{a.title}</b> {statusBadge(a.active ? "active" : "void")}<div className="text-mute">{a.body}</div><div className="text-xs text-mute">{fmtDate(a.created_at)}</div></div><div className="flex gap-2"><button className="btn-ghost btn-sm" onClick={async () => { await api(`/api/admin/announcements/${a.id}`, { method: "PATCH", body: { active: !a.active } }); l.reload(); }}>{a.active ? "Hide" : "Show"}</button><button className="btn-danger btn-sm" onClick={async () => { await api(`/api/admin/announcements/${a.id}`, { method: "DELETE" }); l.reload(); }}>Delete</button></div></li>)}</ul></div></div></div>);
+}

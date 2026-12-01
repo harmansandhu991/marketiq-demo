@@ -1,0 +1,24 @@
+"use client";
+import { useState } from "react";
+import { api } from "@/lib/client";
+import { PageHeader, useFetch, Modal, Field, Empty, useToast, DemoBadge, Spinner } from "@/components/ui";
+import { OutputView } from "@/components/OutputView";
+import { useStudio } from "@/components/studio/StudioProvider";
+export default function Page() {
+  const { brandId, reloadMe } = useStudio(); const toast = useToast(); const list = useFetch<{ items: any[] }>("/api/competitors");
+  const [open, setOpen] = useState(false); const [f, setF] = useState({ name: "", website: "" }); const [fact, setFact] = useState({ label: "", value: "", source: "" }); const [busy, setBusy] = useState<string | null>(null);
+  return (
+    <div><PageHeader title="Competitor Intelligence" desc="Two clearly separated columns: facts YOU verified (with a source and date) and AI-generated hypotheses. MarketIQ does not scrape competitor sites in v0.1." actions={<button className="btn-primary btn-sm" onClick={() => setOpen(true)}>+ Add competitor</button>} />
+      {!list.data?.items.length ? <Empty>No competitors yet.</Empty> : <div className="space-y-5">{list.data.items.map((c) => (
+        <div key={c.id} className="card"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">{c.name} {c.is_demo ? <DemoBadge /> : null}</h2><div className="flex gap-2"><button className="btn-ghost btn-sm" disabled={busy === c.id} onClick={async () => { setBusy(c.id); try { await api(`/api/competitors/${c.id}/analyze`, { body: {} }); list.reload(); reloadMe(); } catch (x) { toast((x as Error).message, "err"); } setBusy(null); }}>{busy === c.id ? <Spinner /> : "Generate AI hypotheses (3 credits)"}</button><button className="btn-danger btn-sm" onClick={async () => { await api(`/api/competitors/${c.id}`, { method: "DELETE" }); list.reload(); }}>Delete</button></div></div>
+          {c.website && <a className="text-sm text-violet-400 underline" href={c.website} target="_blank" rel="noreferrer noopener">{c.website}</a>}
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-4"><div className="mb-2 flex items-center gap-2"><h3 className="font-bold">Verified by you</h3><span className="badge-ok">VERIFIED DATA</span></div>
+              {c.verified?.facts?.length ? <ul className="space-y-2 text-sm">{c.verified.facts.map((x: any, i: number) => <li key={i}><b>{x.label}:</b> {x.value}<div className="text-xs text-mute">Source: {x.source} · {x.date}</div></li>)}</ul> : <p className="text-sm text-mute">No verified facts recorded.</p>}
+              <form className="mt-3 grid gap-2" onSubmit={async (e) => { e.preventDefault(); const facts = [...(c.verified?.facts ?? []), { ...fact, date: new Date().toISOString().slice(0, 10) }]; try { await api(`/api/competitors/${c.id}`, { method: "PATCH", body: { verified: { facts } } }); setFact({ label: "", value: "", source: "" }); list.reload(); } catch (x) { toast((x as Error).message, "err"); } }}>
+                <div className="grid grid-cols-2 gap-2"><input required className="input !py-1.5 text-xs" placeholder="What (e.g. Pricing)" value={fact.label} onChange={(e) => setFact({ ...fact, label: e.target.value })} maxLength={80} /><input required className="input !py-1.5 text-xs" placeholder="Value" value={fact.value} onChange={(e) => setFact({ ...fact, value: e.target.value })} maxLength={400} /></div><input required className="input !py-1.5 text-xs" placeholder="Source (URL / document)" value={fact.source} onChange={(e) => setFact({ ...fact, source: e.target.value })} maxLength={300} /><button className="btn-ghost btn-sm w-fit">+ Add verified fact</button></form></div>
+            <div className="rounded-xl border border-violet-400/30 bg-violet-500/5 p-4"><div className="mb-2 flex items-center gap-2"><h3 className="font-bold">AI-generated</h3><span className="badge-sim">UNVERIFIED HYPOTHESES</span></div>{c.ai_analysis ? <OutputView output={c.ai_analysis} /> : <p className="text-sm text-mute">Not generated yet.</p>}</div>
+          </div></div>))}</div>}
+      <Modal open={open} onClose={() => setOpen(false)} title="Add competitor"><form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); try { await api("/api/competitors", { body: { name: f.name, website: f.website || null, brand_id: brandId } }); setOpen(false); setF({ name: "", website: "" }); list.reload(); } catch (x) { toast((x as Error).message, "err"); } }}><Field label="Name"><input required className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field><Field label="Website"><input className="input" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} placeholder="https://" /></Field><button className="btn-primary w-full">Save</button></form></Modal>
+    </div>);
+}

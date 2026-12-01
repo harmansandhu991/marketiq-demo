@@ -1,0 +1,25 @@
+{
+  "appId": "ai.marketiq.studio",
+  "appName": "MarketIQ Studio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": [
+      "*"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0b1020",
+    "appendUserAgent": "MarketIQStudioApp/0.1.0"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

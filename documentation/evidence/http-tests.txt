@@ -1,0 +1,50 @@
+Database ready. Applied migrations: 001_init.sql, 002_metrics.sql
+Demo data seeded. All demo accounts share the demo password (see README / DEMO_PASSWORD).
+  admin@demo.marketiq.local (Super Admin) | demo.owner@… | demo.agency@… | demo.employee@… | demo.client@… | demo.creator@…  (@demo.marketiq.local)
+✔ super admin: overview, users, finance, logs, health, mail log, AI usage are served (397.981347ms)
+✔ admin: demo-mode toggle, feature flags, announcements, disable user (kills sessions) (533.909155ms)
+✔ security log records failed logins and CSRF/permission failures are audited (169.434382ms)
+✔ team: invite → accept → role applies; invitee cannot exceed role (163.170965ms)
+✔ data export and account deletion (GDPR-style) (269.5301ms)
+✔ notifications + profile update (76.034129ms)
+✔ health endpoint is public and reports demo mode + billing mode (93.776672ms)
+✔ unauthenticated API access is rejected (101.840798ms)
+✔ register: weak password rejected, duplicate email rejected, success creates session + dev verify link (209.363422ms)
+✔ login: generic error, no user enumeration; logout kills the session (252.128026ms)
+✔ account lockout: repeated failures lock the account (even with correct password afterwards) (599.811392ms)
+✔ password reset: link works once, old password stops working, sessions revoked (255.159004ms)
+✔ CSRF: mutating requests without token or with a foreign Origin are refused (89.825697ms)
+✔ session cookie is httpOnly + SameSite; CSRF cookie issued; security headers set (81.671938ms)
+✔ demo login works in demo mode and never yields super admin (30.776712ms)
+✔ login rate limit per IP (1083.683386ms)
+✔ seeded demo accounts can log in (documented credentials) (242.089862ms)
+✔ billing is clearly SIMULATED without Stripe keys; plans & prices in CAD (161.337028ms)
+✔ upgrade grants credits/limits, creates an invoice (PDF), downgrade is scheduled, cancel/resume work (303.424458ms)
+✔ coupons: valid applied, invalid rejected; admin can create (193.089772ms)
+✔ plan limits: Starter workspace is limited to 1 brand and 1 seat (130.784248ms)
+✔ Stripe webhook: bad/missing signature refused; valid applies plan once (idempotent); live events refused (198.43371ms)
+✔ org isolation: user B cannot read/modify/delete user A's data (439.436544ms)
+✔ mass assignment: org_id / is_demo in body cannot be forced (163.633127ms)
+✔ post status cannot be set via PATCH (must go through approval workflow) (151.752561ms)
+✔ RBAC: client role is blocked from studio APIs and billing; creator cannot manage billing/team (258.182599ms)
+✔ only Super Admin can reach /api/admin/* (465.415519ms)
+✔ client portal: client sees only own client's approvals; cannot decide others (93.887928ms)
+✔ uploads: content-sniffed; html disguised as .png rejected; PNG accepted; cross-org download blocked (200.976532ms)
+✔ injection-style input is stored inertly and does not break queries (57.060939ms)
+✔ public leads: quote/contact/consultation stored; honeypot ignored; validation; slot double-booking blocked (446.427825ms)
+✔ AI generate: simulated + labelled, charges credits, logs history, rejects unknown kind/agent (151.88388ms)
+✔ AI credits are enforced: running out returns 402 and nothing is generated (183.57825ms)
+✔ AI command centre → campaign + posts + tasks + two pending approvals; nothing is published or spent (165.088474ms)
+✔ approval workflow: draft → submit → approve → schedule; publish returns 501 (no connector) (119.811333ms)
+✔ exports: calendar CSV + ICS, analytics CSV/XLS/PDF, CSV import round trip (180.41558ms)
+✔ competitors: verified facts and AI analysis are kept separate and labelled (100.476402ms)
+✔ CRM: only agency workspaces can use clients/projects/docs (402 elsewhere) (149.918948ms)
+✔ support tickets: user creates, admin sees (82.336685ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3169.379028

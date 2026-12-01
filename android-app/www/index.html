@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<title>MarketIQ Studio</title>
+<style>
+  :root { --bg:#0b1020; --card:#131a33; --line:#27315a; --ink:#eef1ff; --mute:#9aa6d6; --violet:#7c5cff; --blue:#2ea0ff; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f6ff; --card:#fff; --line:#dbe0f5; --ink:#0b1230; --mute:#55608f; } }
+  * { box-sizing: border-box; } html,body { margin:0; min-height:100%; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display:grid; place-items:center; min-height:100vh; padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); }
+  main { width:100%; max-width:460px; }
+  .logo { display:flex; align-items:center; gap:12px; margin-bottom:22px; } .logo img { width:48px; height:48px; border-radius:12px; }
+  .logo b { font-size:22px; letter-spacing:-.02em; } .logo small { display:block; color:var(--mute); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font-size:24px; margin:0 0 6px; letter-spacing:-.02em; } p { color:var(--mute); line-height:1.5; margin:0 0 16px; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  label { display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin-bottom:6px; }
+  input { width:100%; padding:14px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--ink); font-size:16px; }
+  input:focus { outline:2px solid var(--violet); outline-offset:1px; }
+  button { width:100%; margin-top:14px; padding:14px; border:0; border-radius:12px; font-size:16px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--violet),var(--blue)); }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--ink); font-weight:600; margin-top:10px; font-size:14px; padding:11px; }
+  button:disabled { opacity:.6; }
+  .msg { margin-top:14px; font-size:14px; min-height:20px; } .err { color:#ff6b6b; } .ok { color:#35d39a; }
+  .tips { margin-top:18px; font-size:12.5px; color:var(--mute); line-height:1.55; } code { background:rgba(124,92,255,.15); padding:1px 5px; border-radius:6px; }
+  .badge { display:inline-block; margin-top:16px; font-size:11px; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><img src="icon.svg" alt="" /><div><b>MarketIQ <span style="color:var(--violet)">AI</span></b><small>Studio</small></div></div>
+  <div class="card">
+    <h1>Connect to your server</h1>
+    <p>MarketIQ Studio runs on a server you control. Enter its address to sign in. Your data never goes anywhere else.</p>
+    <form id="f" autocomplete="off">
+      <label for="u">Server address</label>
+      <input id="u" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.20:3000" required />
+      <button id="go" type="submit">Connect</button>
+      <button id="emu" class="ghost" type="button">Use Android emulator default (10.0.2.2:3000)</button>
+    </form>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+  </div>
+  <div class="tips">
+    <b>On your phone:</b> run MarketIQ on your PC (<code>npm start</code>), connect the phone to the same Wi-Fi, and enter <code>http://&lt;PC-IP&gt;:3000</code>. Allow port 3000 in the Windows firewall if prompted.<br />
+    This debug build allows plain <code>http://</code> for local testing. Use HTTPS for anything public.
+  </div>
+  <span class="badge">v0.1.0 · debug build</span>
+</main>
+<script>
+(function () {
+  var KEY = "miq_server", $ = function (id) { return document.getElementById(id); };
+  var msg = $("msg"), input = $("u"), go = $("go");
+  function say(t, cls) { msg.textContent = t; msg.className = "msg " + (cls || ""); }
+  function normalise(v) { v = (v || "").trim().replace(/\/+$/, ""); if (!v) return ""; if (!/^https?:\/\//i.test(v)) v = "http://" + v; try { var u = new URL(v); return u.origin; } catch (e) { return ""; } }
+  function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error("timeout")); }, ms); p.then(function (x) { clearTimeout(t); res(x); }, function (e) { clearTimeout(t); rej(e); }); }); }
+  async function check(base) {
+    var r = await withTimeout(fetch(base + "/api/health", { headers: { Accept: "application/json" } }), 90000);
+    var j = typeof r.json === "function" ? await r.json() : r.data;
+    if (!r.ok && r.status !== 200) throw new Error("Server answered " + r.status);
+    if (!j || j.ok !== true) throw new Error("That address is not a MarketIQ server.");
+    return j;
+  }
+  async function connect(base, auto) {
+    go.disabled = true; say("Connecting to " + base + " … (a free server that was asleep can take up to a minute to wake up)");
+    try { await check(base); localStorage.setItem(KEY, base); say("Connected. Opening MarketIQ Studio…", "ok"); location.href = base + "/studio"; }
+    catch (e) { go.disabled = false; say((auto ? "Could not reach " + base + ". " : "") + "Connection failed: " + (e && e.message ? e.message : e) + ". Check the address, that the server is running, and that the phone is on the same network.", "err"); }
+  }
+  $("f").addEventListener("submit", function (ev) { ev.preventDefault(); var b = normalise(input.value); if (!b) { say("Enter a valid address, e.g. http://192.168.1.20:3000", "err"); return; } connect(b, false); });
+  $("emu").addEventListener("click", function () { input.value = "http://10.0.2.2:3000"; });
+  var saved = localStorage.getItem(KEY); if (saved) input.value = saved;
+  var change = /[?&]change=1/.test(location.search);
+  if (saved && !change) connect(saved, true);
+})();
+</script>
+</body>
+</html>

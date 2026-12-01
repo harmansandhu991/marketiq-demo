@@ -1,0 +1,20 @@
+
+> marketiq-ai@0.1.0 test
+> tsx --test tests/unit/*.test.ts
+
+✔ password: hash/verify, wrong password, policy (153.501267ms)
+✔ rbac: clients cannot use studio or manage billing; super admin bypasses (0.325369ms)
+✔ stripe webhook signature: valid, tampered, expired, wrong secret, missing (0.623568ms)
+✔ exporters: CSV quoting, injection guard, round-trip; xls; pdf header (1.27929ms)
+✔ upload sniffing by magic bytes (never by extension) (0.254693ms)
+✔ simulated AI: every kind returns labelled, deterministic output (5.749403ms)
+✔ rate limiter: blocks after limit, then returns retry-after (0.279069ms)
+✔ plans: CAD pricing matches the brief; annual = 10x (10.755393ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.45487

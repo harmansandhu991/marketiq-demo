@@ -1,0 +1,8 @@
+node_modules
+.next
+data
+.git
+android-app
+builds
+documentation/screenshots
+.env*

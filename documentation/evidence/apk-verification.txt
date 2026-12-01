@@ -1,0 +1,21 @@
+# aapt2 dump badging (excerpt)
+package: name='ai.marketiq.studio' versionCode='1' versionName='0.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'
+uses-permission: name='ai.marketiq.studio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'MarketIQ Studio'
+launchable-activity: name='ai.marketiq.studio.MainActivity'  label='MarketIQ Studio' icon=''
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28'
+
+# apksigner verify
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+
+# sha256
+f153ce8d162b9029173570f4fa2a773dd5c00258ba2d6f6fa8d2d052d923432b  MarketIQ-Studio-v0.1.0-debug.apk
+-rw-r--r-- 1 box box 4246537 Dec  1 12:11 MarketIQ-Studio-v0.1.0-debug.apk
+  9691733                     440 files

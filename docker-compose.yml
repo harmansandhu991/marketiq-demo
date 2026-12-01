@@ -1,0 +1,30 @@
+# docker compose up --build   → http://localhost:3000
+# Data (SQLite DB + uploads) lives in the named volume "miq-data".
+services:
+  marketiq:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo!2345-demo}
+      DEV_SHOW_MAIL_LINKS: ${DEV_SHOW_MAIL_LINKS:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL:-}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:-}
+      # Optional integrations (leave empty to stay in simulated/demo mode). Stripe: TEST keys only.
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    volumes: ["miq-data:/data"]
+    restart: unless-stopped
+  # PostgreSQL is NOT used by v0.1 (the app runs on SQLite). The schema in /migrations is portable SQL, but a Postgres
+  # driver is not implemented yet. This block is reserved for a future release.
+  # postgres:
+  #   image: postgres:16
+volumes:
+  miq-data:
